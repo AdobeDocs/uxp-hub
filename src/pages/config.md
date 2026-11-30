@@ -12,7 +12,7 @@
         - [Media Encoder](https://developer.adobe.com/media-encoder/uxp/?aio_external)
         - [After Effects](https://developer.adobe.com/after-effects/uxp/?aio_external)
     - [Migration Center](migration-center/index.md)
-    - [Connected Enterprise](connected-enterprise/index.md)
+    - [Enterprise](connected-enterprise/index.md)
     - Community
         - [Developer Forums](https://forums.creativeclouddeveloper.com/?aio_external)
         - [Developer Newsletter](https://www.adobe.com/subscription/ccdevnewsletter.html?aio_external)

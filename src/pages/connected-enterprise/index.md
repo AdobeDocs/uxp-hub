@@ -1,6 +1,6 @@
 ---
 title: Connected Enterprise for Desktop Plugins
-description: "How Connected Enterprise affects UXP plugins and CEP extensions used by enterprise customers, and what desktop plugin developers should do."
+description: "Prepare UXP plugins and CEP extensions for enterprise user ID changes while keeping organization-based publishing intact."
 keywords:
   - Connected Enterprise
   - Enterprise users
@@ -16,62 +16,40 @@ contributors:
 
 # Connected Enterprise
 
-Understand how Connected Enterprise changes enterprise user identities, and what it means for the desktop plugins your customers rely on.
+If your Creative Cloud desktop plugin identifies enterprise users, Connected Enterprise may change the user IDs it receives. This section helps UXP and CEP/ExtendScript developers assess the impact and prepare without disrupting customers.
 
-<InlineAlert variant="warning" slots="text" />
+<InlineAlert variant="info" slots="heading, text" />
 
-**Draft:** this section is a working draft for internal review. Remove every draft note before publishing.
+#### At a glance
 
-## What is Connected Enterprise?
+Connected Enterprise rolls out in phases. Not all enterprise customers transition at the same time or in the same way, and personal-account users are generally not affected. Organizations and their Publisher Profiles remain separate even when a user has one profile across them. Adobe Express add-ons use a different SDK; follow the [Express identity guide](https://developer.adobe.com/express/add-ons/docs/guides/learn/how-to/user-info) for those add-ons.
 
-Today, a user in an enterprise customer's account hierarchy can belong to several organizations and have a separate Adobe profile in each. That can mean choosing a profile at sign-in, fragmented permissions and entitlements, and extra administrative work.
+## What changes
 
-Connected Enterprise introduces an **Enterprise Mesh** that brings those profiles together across connected organizations. As users transition:
+Today, one enterprise user can have separate Adobe profiles in several organizations. Each profile may have a different user ID, so a plugin can see the same person as several users. Connected Enterprise uses an **Enterprise Mesh** to bring those profiles together across connected organizations. When a user's profiles are consolidated, the user ID available to the plugin may change.
 
-- Multiple profiles can be consolidated into a single profile.
-- Users no longer need to choose between profiles when they sign in.
-- Access and entitlements can be aggregated across connected organizations.
+The unified profile can simplify sign-in and provide access across connected organizations. **The organizations do not merge.** They still control administration, entitlements, publishing, and ownership. Developer workflows, including the choice of organization for a listing, remain organization-based.
 
-Organizations themselves are not being removed. They continue to be used for administration, ownership, publishing, and entitlement management.
+For the customer and administrator experience, see [Adobe's Connected Enterprise help](https://helpx.adobe.com/business/enterprise/global-admin-console/get-started/connected-enterprise.html).
 
-## Who is affected?
+## Does your plugin need changes?
 
-Connected Enterprise affects **enterprise users in participating organizations**. Users with personal Adobe accounts are not expected to be affected.
-
-For desktop plugin developers, the impact depends on what your plugin does:
-
-| Most likely affected | Less likely affected |
+| If your plugin... | Start with... |
 | --- | --- |
-| UXP plugins and CEP extensions that use Adobe user ID APIs | Plugins used mainly by personal-account users |
-| Plugins sold or licensed to enterprise customers | Plugins that never read a user ID |
-| Enterprise developers who build, manage, or publish plugins through Adobe developer surfaces | |
+| Uses an Adobe user ID for licensing, entitlements, analytics, subscriptions, or account linking | [User ID Changes](user-id-changes/index.md) and [Recommended Actions](recommended-actions/index.md) |
+| Is published or managed through an enterprise organization | [Developer Experience](developer-experience/index.md) and [Marketplace and Licensing](marketplace-and-licensing/index.md) |
+| Does not use Adobe user IDs and serves only personal accounts | No identity migration is expected, but review the [scope and checklist](recommended-actions/index.md) if you also support enterprise customers |
 
-## What changes for developers
+## Guides in this section
 
-- **User IDs:** when an enterprise user's profiles are consolidated, the user ID your plugin sees may change. See [User ID Changes](user-id-changes/index.md).
-- **Transition APIs:** new APIs will help you associate a consolidated user ID with the IDs that came before it. See [Transition APIs](transition-apis/index.md).
-- **Developer experience:** sign-in and access across organizations become simpler, while publishing stays organization-based. See [Developer Experience](developer-experience/index.md).
-- **Marketplace and licensing:** ratings, reviews, metrics, and licensing can be affected by consolidation. See [Marketplace and Licensing](marketplace-and-licensing/index.md).
+- [User ID Changes](user-id-changes/index.md) explains the identity risk, the existing desktop user ID APIs, and how to audit your integration.
+- [Transition APIs](transition-apis/index.md) separates announced UXP capabilities from confirmed host support and explains what to prepare before implementation details are available.
+- [Developer Experience](developer-experience/index.md) covers organization context across Developer Console, publishing, and other desktop developer surfaces.
+- [Marketplace and Licensing](marketplace-and-licensing/index.md) explains which Marketplace and third-party licensing assumptions deserve a second look.
+- [Recommended Actions](recommended-actions/index.md) provides a practical checklist and customer-support triage.
 
-## Rollout
+## Where to learn more
 
-Connected Enterprise rolls out gradually, starting in June 2026. Not every enterprise customer transitions at the same time, so you may support customers before, during, and after their transition at once.
-
-<InlineAlert variant="warning" slots="text" />
-
-**Draft review note:** internal overview says June; the Express Identify Users guide says July 2026. Align the start date.
-
-## Start here
-
-1. Check whether your plugin uses user ID APIs. See [User ID Changes](user-id-changes/index.md).
-2. Follow the [Recommended Actions](recommended-actions/index.md) checklist.
-3. Point enterprise customers and administrators to the Connected Enterprise help documentation for sign-in, organization, and plugin troubleshooting.
-
-<InlineAlert variant="warning" slots="text" />
-
-**Draft placeholder:** add the HelpX Connected Enterprise customer documentation link once confirmed.
-
-## Related documentation
-
-- **Adobe Express add-ons:** see [Identify Users](https://developer.adobe.com/express/add-ons/docs/guides/learn/how-to/user-info) in the Express add-on documentation.
-- **Background:** [Introducing Connected Enterprise](https://blog.developer.adobe.com/en/publish/2026/09/introducing-connected-enterprise-helping-enterprise-users-access-adobe-products-and-services-more-seamlessly) on the Adobe Developers Blog.
+- [Introducing Connected Enterprise](https://blog.developer.adobe.com/en/publish/2026/09/introducing-connected-enterprise-helping-enterprise-users-access-adobe-products-and-services-more-seamlessly) explains the initiative for developers. Its desktop API availability statement reflects the date it was published; check [Transition APIs](transition-apis/index.md) for the current documentation status.
+- [Connected Enterprise help](https://helpx.adobe.com/business/enterprise/global-admin-console/get-started/connected-enterprise.html) covers the enterprise customer and administrator experience.
+- [Identify Users](https://developer.adobe.com/express/add-ons/docs/guides/learn/how-to/user-info) is the separate migration guide for Adobe Express add-ons.

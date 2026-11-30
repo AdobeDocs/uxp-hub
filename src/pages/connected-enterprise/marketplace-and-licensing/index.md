@@ -1,6 +1,6 @@
 ---
 title: Marketplace and Licensing
-description: "How Connected Enterprise affects plugin ratings, reviews, Marketplace metrics, and licensing for desktop plugins."
+description: "Review Marketplace ratings, metrics, and plugin licensing assumptions as enterprise user profiles are consolidated."
 keywords:
   - Connected Enterprise
   - Ratings and reviews
@@ -14,37 +14,28 @@ contributors:
 
 # Marketplace and Licensing
 
-Profile consolidation also affects how users show up in the Creative Cloud Marketplace and in licensing systems.
+Connected Enterprise does not change the organization that owns a plugin listing. It can, however, change how the same enterprise user appears in profile-based Marketplace activity or in a third-party licensing system.
 
-## Ratings and reviews
+## Ratings, reviews, and metrics
 
-- Existing ratings and reviews stay associated with your plugin.
-- If one enterprise user rated or reviewed your plugin from several profiles, only the latest review is kept after consolidation.
+Existing ratings and reviews remain associated with their plugin listings. If the same enterprise user reviewed a plugin from several profiles, only their latest review is expected to remain after consolidation. Review counts could therefore change without a new review being submitted or removed by a developer.
 
-## Marketplace metrics
+Popularity metrics can also shift as duplicate profile-based activity is consolidated. Rankings or visibility may fluctuate during the rollout; a count changing does not by itself prove a change in real adoption. Compare trends across the transition rather than treating a single before-and-after number as a verdict.
 
-- Popularity metrics may change as activity from duplicate profiles is consolidated.
-- Rankings and visibility may fluctuate during the rollout and stabilize once consolidation completes.
+## Licensing depends on how you identify the customer
 
-These changes don't necessarily mean your plugin's adoption has changed. One person who was previously counted as several users is now counted once.
+| Licensing path | What to check |
+| --- | --- |
+| Marketplace purchase handled through FastSpring | Existing FastSpring-based licensing is expected to continue without disruption. Check your own purchase and support flows before making a broader promise about every license or subscription. |
+| Gumroad or another third-party system | If your system uses an Adobe user ID to find a purchase, the new ID may not match the record stored under a previous ID. |
+| Custom license server or entitlement service | Check whether Adobe IDs are the sole lookup key for licenses, subscriptions, organization access, or linked accounts. |
 
-<InlineAlert variant="warning" slots="text" />
+For identity-dependent licensing, see [User ID Changes](../user-id-changes/index.md) and plan a mapping from verified previous IDs to the current ID when your host's [transition API](../transition-apis/index.md) is supported. Preserve the existing purchase record and avoid merging two accounts with different owners or entitlements automatically.
 
-**Draft review note:** confirm the review-retention rule and metrics behavior with Marketplace.
+<InlineAlert variant="info" slots="heading, text" />
 
-## Licensing and subscriptions
+#### A failed license lookup is not a new purchase
 
-### Marketplace purchases through FastSpring
+If an enterprise customer reports that a paid plugin no longer recognizes their license, ask them **not to purchase it again**. Check their purchase or subscription through your existing support process, and restore access if an ID change is the cause. See [Recommended Actions](../recommended-actions/index.md) for a support checklist.
 
-Existing licensing through the Marketplace's FastSpring integration is expected to continue working without disruption.
-
-### Third-party and custom licensing
-
-If you license your plugin through another system, such as Gumroad or your own license server, and that system uses Adobe user IDs, a consolidated user may no longer match their license.
-
-To prepare:
-
-1. Identify where your licensing system stores or checks Adobe user IDs.
-2. Plan to associate the new user ID with the license held by any of the user's previous IDs, using the [Transition APIs](../transition-apis/index.md) when they are available.
-3. Give your support team a way to restore access manually during the rollout.
-4. Tell customers not to buy your plugin again if their license isn't recognized; ask them to contact you instead.
+For a plugin that no longer appears as installed in Creative Cloud desktop, see [Adobe's plugin installation help](https://helpx.adobe.com/creative-cloud/apps/integration-with-other-apps/manage-plugins/install-plugins-extensions-using-creative-cloud-desktop-app.html) and [Connected Enterprise help](https://helpx.adobe.com/business/enterprise/global-admin-console/get-started/connected-enterprise.html) for account context. Do not assume the listing, installation state, and license recognition are the same problem.

@@ -1,6 +1,6 @@
 ---
 title: Developer Experience
-description: "How Connected Enterprise changes Developer Console, Developer Distribution, Exchange, and UDT for enterprise plugin developers, and what stays organization-based."
+description: "Keep the correct organization context when developing and publishing desktop plugins through Adobe developer tools under Connected Enterprise."
 keywords:
   - Connected Enterprise
   - Developer Console
@@ -14,58 +14,39 @@ contributors:
 
 # Developer Experience
 
-If you build or publish plugins as part of an enterprise organization, your own developer experience changes too.
+Connected Enterprise can simplify access to Adobe developer experiences across the organizations you belong to. It does **not** make those organizations interchangeable when you develop or publish a plugin.
 
 <InlineAlert variant="info" slots="text" />
 
-**Developer workflows remain organization-based.** Connected Enterprise simplifies how you sign in and move between organizations, but what you create and publish still belongs to an organization.
+**One sign-in experience is not one publishing organization.** Your developer role, Publisher Profile, plugin listings, and publishing permissions remain tied to their organizations. Check the selected organization whenever you create, update, or submit something.
 
-## What gets simpler
+## What stays organization-specific
 
-- **Sign-in:** you no longer choose between profiles for different organizations.
-- **Access:** you can reach every organization you have permission for from one profile.
-- **Visibility:** developer assets across your permitted organizations are easier to find in one place.
+- **Access and roles:** membership in one organization does not grant the same developer permissions in every other organization.
+- **Publisher Profiles:** each belongs to an organization, not to the unified user profile.
+- **Listings:** a listing remains owned and managed in its publishing organization.
+- **Entitlements:** an enterprise user may receive access across connected organizations, while the organizations still control those entitlements.
 
-## What stays the same
+## Work in the right organization
 
-- Organizations are unchanged.
-- Publisher Profiles remain specific to each organization.
-- Listings stay owned by the organization that created them.
-- Publishing workflows remain organization-based.
+Before a developer creates a project or publishes a new plugin version:
 
-## Changes by surface
+1. Identify the organization that owns the existing project, listing, or Publisher Profile.
+2. Verify that organization is selected in the Adobe developer experience you are using. Do not rely on the profile you used to sign in as proof of the publishing context.
+3. Check that you have the required developer role or publishing permission in **that** organization.
+4. If an asset appears missing, check your permitted organizations before creating a replacement or moving ownership.
 
-### Developer Console
+## Developer surfaces
 
-- Developer role access applies per organization.
-- Use the organization switcher to choose which organization you are working in. Check the selected organization before creating or managing projects.
+| Surface | Connected Enterprise consideration |
+| --- | --- |
+| Developer Console | Select the organization whose projects and integrations you intend to manage. Roles and access remain organization-specific. |
+| Developer Distribution | Work in the organization that owns the Publisher Profile and listing before creating, changing, or submitting a listing. See the [Developer Distribution guides](https://developer.adobe.com/developer-distribution/creative-cloud/docs/guides/) for the publishing workflow. |
+| Exchange and Creative Cloud Marketplace | Check the listing's owning organization when reviewing its visibility, ownership, or publication status. A unified user profile does not transfer a listing to another organization. |
+| UXP Developer Tool | Changes to sign-in or organization selection should be followed from the tool's own release guidance. Do not infer a change to listing ownership from the account shown in the tool. |
 
-<InlineAlert variant="warning" slots="text" />
+Publisher and administrator procedures belong in Adobe's [Connected Enterprise help](https://helpx.adobe.com/business/enterprise/global-admin-console/get-started/connected-enterprise.html). This section focuses on decisions a desktop plugin developer makes while developing and publishing.
 
-**Draft review note:** confirm org-switcher and org-selection behavior against the Desktop PRD.
+## The distinction from user ID migration
 
-### Developer Distribution
-
-- Each organization keeps its own Publisher Profile.
-- Listing ownership and management stay with the organization.
-- Select the correct organization before you create, update, or submit a listing.
-- FastSpring integrations are not affected.
-
-<InlineAlert variant="warning" slots="text" />
-
-**Draft review note:** confirm the FastSpring statement with Developer Distribution.
-
-### Exchange
-
-- Listing visibility and ownership continue without changes.
-- Review and publication workflows are unchanged.
-
-### UXP Developer Tool
-
-<InlineAlert variant="warning" slots="text" />
-
-**Draft placeholder:** describe any UDT sign-in or organization changes from the Desktop PRD.
-
-## Before you publish
-
-When you create, update, or publish a plugin, always confirm which organization is selected. Choosing the wrong organization can place a listing under a different Publisher Profile.
+The [User ID Changes](../user-id-changes/index.md) guide concerns **enterprise customers using your plugin**. An organization switcher or publishing workflow concerns **where your developer assets live**. Treat these as separate questions even when the same person is both a developer and a customer.

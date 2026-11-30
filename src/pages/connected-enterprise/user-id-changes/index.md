@@ -1,6 +1,6 @@
 ---
 title: User ID Changes
-description: "Why enterprise user IDs may change under Connected Enterprise, which plugin features depend on them, and which desktop APIs return them."
+description: "Audit Adobe user IDs in UXP and CEP plugins before enterprise profile consolidation changes the IDs used for licenses and customer data."
 keywords:
   - Connected Enterprise
   - User ID
@@ -14,47 +14,49 @@ contributors:
 
 # User ID Changes
 
-User ID changes are the main developer-facing impact of Connected Enterprise.
+If your desktop plugin uses an Adobe user ID as a key, a participating enterprise customer's profile consolidation may cause the same person to appear under a different ID. Audit that dependency before changing your licensing or customer records.
 
-## Why user IDs change
+## What can happen
 
-Before Connected Enterprise, one enterprise user could have several profiles across different organizations, each with its own user ID. Desktop APIs return the ID of the profile the user signed in with, so the same person could appear to your plugin as several users.
+One enterprise user may have had a profile in each organization they belonged to. Those profiles could have different IDs. When the profiles are consolidated, the user ID exposed to a plugin may become a new ID, while your service still has records stored under one or more previous IDs.
 
-When a user's profiles are consolidated, the user gets a single profile with a **new user ID**. From then on, user ID APIs return the new ID instead of one of the IDs your plugin saw before. Several historical IDs can map to that one new ID.
+For example, a user with a license stored under an earlier ID may appear unlicensed after the transition, even though their purchase has not disappeared. A person previously represented by two profiles may also appear twice in historical analytics. **Do not ask that customer to buy the plugin again** just because your ID lookup fails.
 
-Consolidation happens gradually, so a user's ID can change at any point during the rollout.
+Not every enterprise user transitions at the same time. An unchanged ID or a missing list of previous IDs does not establish whether a user has been or will be consolidated.
 
-## Features that may be affected
+## Find identity-dependent features
 
-Review any feature that stores or compares user IDs, including:
+Search both your plugin and any service it calls for places that store, compare, or transmit Adobe user IDs:
 
-- **Analytics:** one person previously counted as several users may now appear as one.
-- **Licensing and entitlements:** a license tied to an old ID may no longer be recognized.
-- **Subscription and payment tracking:** purchase records keyed by an old ID may no longer match.
-- **Account linking:** a link between an Adobe user and an account in your service may break.
-- **Per-user data:** settings or content stored on your servers by user ID may appear lost.
+| Feature | What to check |
+| --- | --- |
+| Licensing and entitlements | Is access granted by comparing the current Adobe ID with an ID stored when the user purchased or activated the plugin? |
+| Subscriptions and payment tracking | Is a payment or subscription record keyed only by that ID? |
+| Account linking and per-user data | Does the ID link an Adobe profile to an account, settings, or content in your service? |
+| Analytics | Could one person appear under multiple IDs before consolidation and a new ID afterward? |
 
-## Desktop APIs that return user IDs
+## Identify the API you use
 
-| Platform | API | Reference |
+| Platform | Existing identifier source | What to verify |
 | --- | --- | --- |
-| UXP | `require('uxp').userInfo.userId()` | [userInfo](../../uxp-api/reference-js/modules/uxp/user-information/user-info.md) |
-| InDesign (DOM) | `app.userGuid`, `app.userAdobeId` | [InDesign Application](https://developer.adobe.com/indesign/uxp/dom/api/a/application/) |
-| CEP extensions | To be documented | Placeholder |
+| UXP | [`require('uxp').userInfo.userId()`](../../uxp-api/reference-js/modules/uxp/user-information/user-info.md) | Access requires the `enableUserInfo` manifest permission. Note where you store the returned value. |
+| InDesign DOM | [`app.userGuid` and `app.userAdobeId`](https://developer.adobe.com/indesign/uxp/dom/api/a/application/) | These are host-specific properties. Check which value your code actually stores; do not assume it matches a UXP or CEP ID. |
+| CEP / ExtendScript | Your extension's host-specific identity source | Inventory its actual API and stored value. A confirmed cross-host transition API reference is not yet available here. |
 
-<InlineAlert variant="warning" slots="text" />
+Do not treat the [Express add-on `identity()` method](https://developer.adobe.com/express/add-ons/docs/guides/learn/how-to/user-info) as a desktop API. Express, UXP, and CEP have different SDKs and may expose different ID values.
 
-**Draft placeholder:** add the CEP / ExtendScript user ID API reference once confirmed.
+## Prepare a safe migration
+
+1. **Inventory stored IDs.** Record which API produced each ID and which organization or customer record it belongs to. Avoid assuming that values from different SDKs or host apps are interchangeable.
+2. **Trace the dependency.** Identify every license, entitlement, account link, subscription, and report whose lookup depends on the ID.
+3. **Preserve existing records.** Plan to associate a verified current ID with the appropriate historical record rather than replacing or deleting the old record during a failed lookup.
+4. **Handle ambiguous matches.** If previous IDs point to different accounts or purchases, resolve the conflict through your established support and authorization process rather than combining records automatically.
+5. **Use the documented transition API when supported.** Check [Transition APIs](../transition-apis/index.md) and its host availability before writing code that relies on historical IDs.
 
 <InlineAlert variant="warning" slots="heading, text" />
 
-#### Don't infer consolidation status
+#### An ID is not a migration flag
 
-Don't try to tell whether a user has been consolidated from the ID values you receive. An unchanged ID does not mean a user won't be consolidated later.
+Do not infer whether a profile was consolidated from an unchanged ID or an empty list of previous IDs. A person may not yet be in the rollout, or historical IDs may not be available in their host. Test the behavior your plugin needs instead of guessing the customer's rollout status.
 
-## What to do now
-
-1. Find every place your plugin reads a user ID, on the client and on your servers.
-2. List the features that depend on it, using the categories above.
-3. Decide how your service will associate a new user ID with existing records once the [Transition APIs](../transition-apis/index.md) are available.
-4. Prepare your support team for enterprise customers whose license or data is not recognized.
+For a step-by-step readiness checklist and support guidance, see [Recommended Actions](../recommended-actions/index.md).
