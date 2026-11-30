@@ -591,6 +591,8 @@ console.log(userId);
 // "dad8483a3682a0c3e0fa990281142353901a69fc371254edde8b7dd38ca604c6"
 ```
 
+For enterprise users, this ID can change under Connected Enterprise. See [User ID Changes](../../../../connected-enterprise/user-id-changes/index.md).
+
 ##### `ipc`
 
 | Name  | Type                              | Required | Default     |

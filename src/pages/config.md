@@ -12,6 +12,7 @@
         - [Media Encoder](https://developer.adobe.com/media-encoder/uxp/?aio_external)
         - [After Effects](https://developer.adobe.com/after-effects/uxp/?aio_external)
     - [Migration Center](migration-center/index.md)
+    - [Connected Enterprise](connected-enterprise/index.md)
     - Community
         - [Developer Forums](https://forums.creativeclouddeveloper.com/?aio_external)
         - [Developer Newsletter](https://www.adobe.com/subscription/ccdevnewsletter.html?aio_external)
@@ -383,3 +384,9 @@
         - [CEP to UXP Technical Migration Guide](migration-center/uxp-for-cep-devs/technical-migration-guide/index.md)
         - [UXP for ExtendScript Developers](migration-center/uxp-for-extendscript-devs/index.md)
         - [UXP in Photoshop vs Other Host Applications](migration-center/cross-host-differences/index.md)
+    - [Connected Enterprise](connected-enterprise/index.md)
+        - [User ID Changes](connected-enterprise/user-id-changes/index.md)
+        - [Transition APIs](connected-enterprise/transition-apis/index.md)
+        - [Developer Experience](connected-enterprise/developer-experience/index.md)
+        - [Marketplace and Licensing](connected-enterprise/marketplace-and-licensing/index.md)
+        - [Recommended Actions](connected-enterprise/recommended-actions/index.md)

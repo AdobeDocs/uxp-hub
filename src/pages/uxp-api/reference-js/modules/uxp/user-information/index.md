@@ -28,3 +28,7 @@ Get the GUID of the plugin user
 let userId = require('uxp').userInfo.userId(); // Get the GUID of plugin user
 console.log(userId); // e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
 ```
+
+<InlineAlert variant="warning" slots="text" />
+
+For enterprise users, the ID returned by `userId()` can change when their profiles are consolidated through Connected Enterprise. If your plugin uses it for licensing, analytics, or account linking, see [User ID Changes](../../../../../connected-enterprise/user-id-changes/index.md).
