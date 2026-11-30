@@ -47,7 +47,7 @@ Every UXP plugin is built from one or both of two component types:
 - **Commands** are actions: they run from a menu item, execute one task, and finish. There's no persistent UI beyond an optional dialog for input or confirmation.
 - **Panels** are workspaces: they stay docked alongside the host's own panels, persistent and interactive throughout your session.
 
-What you reach for depends on the host: layers and documents in Photoshop, pages and stories in InDesign, sequences and exports in Premiere, render queues in Media Encoder, or compositions and layers in After Effects. The plugin model is the same everywhere, and so is the panel/command choice. See Panels and Commands for the full picture, including modal dialogs and combining both in one plugin.
+What you reach for depends on the host: layers and documents in Photoshop, pages and stories in InDesign, sequences and exports in Premiere, render queues in Media Encoder, or compositions and layers in After Effects. The plugin model is the same everywhere, and so is the panel/command choice. See [Panels and Commands](guides/explanation/concepts/panels-and-commands/index.md) for the full picture, including modal dialogs and combining both in one plugin.
 
 ## Start Building
 
@@ -111,7 +111,7 @@ A UXP plugin runs inside the host application on a single JavaScript engine. Tha
 
 ![Architecture diagram: the host application's native controls and DOM APIs connect to UXP's plugin loader, which wires together rendering, the layout engine, the JavaScript engine, common APIs, and the plugin itself](assets/uxp-architecture.svg)
 
-Your interface is still HTML and CSS, but UXP isn't a browser. Its layout engine maps what you write to the host's native controls, so panels match the app and render without a heavy embedded browser. Support is deliberate: an element, CSS property, or web API works only when UXP implements it. Check the [shared UXP API](uxp-api/index.md) for what's available, then use your host's API reference to work with documents, projects, and timelines.
+Your interface is HTML and CSS, but UXP isn't a browser. Its layout engine maps what you write to the host's native controls, so panels match the app and render without a heavy embedded browser. Support is deliberate: an element, CSS property, or web API works only when UXP implements it. Check the [shared UXP API](uxp-api/index.md) for what's available, then use your host's API reference to work with documents, projects, and timelines.
 
 ## More Resources
 
@@ -120,7 +120,7 @@ Once your plugin runs, the next questions are usually about testing, packaging, 
 - **Developer journey:** the full build-and-ship path, from setup to shipping, is covered in [Guides](guides/index.md).
 - **UXP API reference:** check the [UXP APIs](uxp-api/index.md) section for what's available on the shared platform.
 - **[CEP to UXP Milestones](migration-center/index.md#cep-to-uxp-migration-milestones):** plan your migration with application-specific milestones for UXP availability, Marketplace changes, and CEP support transitions.
-- **[Share and distribute your plugin](guides/how-to/distribution/overview/index.md):** package it, publish through Adobe Marketplace, or distribute independently and within an enterprise.
+- **Share and distribute your plugin:** [package it](guides/how-to/distribution/package/index.md), [publish](https://developer.adobe.com/developer-distribution/creative-cloud/docs/guides/) through [Adobe’s Marketplace](https://exchange.adobe.com/apps/browse/cc), distribute independently, or [within an enterprise](https://helpx.adobe.com/business/enterprise/deploy-apps-updates/customize-end-user-experience/including-plugins-package.html?x-product=Helpx%2F1.0.0&x-product-location=Search%3AForums%3Alink%2F3.8.5).
 - **[FAQ](faq/index.md):** quick answers to common setup, packaging, and compliance questions.
 
 ## Join the Community

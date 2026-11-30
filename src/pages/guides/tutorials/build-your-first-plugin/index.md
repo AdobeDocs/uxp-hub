@@ -14,7 +14,9 @@ contributors:
 
 # Build Your First Plugin
 
-Scaffold, load, and run a plugin inside your host application, reloading live as you edit: the same loop you'll use for every plugin after this. Examples use Photoshop, but the workflow is identical across every UXP-enabled host.
+Scaffold, load, and run a plugin with live reload
+
+This is the development loop you’ll use for every plugin. The examples use Photoshop, but the workflow is the same in all UXP-enabled host applications.
 
 ## Prerequisites
 

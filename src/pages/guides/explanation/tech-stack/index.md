@@ -60,7 +60,7 @@ The [UXP Developer Tool](../../how-to/developer-tools/index.md#uxp-developer-too
 
 ## Frameworks and tooling
 
-Frameworks like [React](https://react.dev/), [Vue](https://vuejs.org/), [Angular](https://angular.io/), and [Svelte](https://svelte.dev/) all run in UXP panels. None of them are required: use one if you're already comfortable with it, or your panel's UI is complex enough to benefit from components and state management. For anything simpler, the plain `quick-starter` template covers it (`react-quick-starter` if you want React specifically).
+Frameworks like [React](https://react.dev/), [Vue](https://vuejs.org/), [Angular](https://angular.io/), and [Svelte](https://svelte.dev/) all run in UXP panels. None of them are required: use one if you're already comfortable with it, or your panel's UI is complex enough to benefit from components and state management. For anything simpler, the plain [`quick-starter`](../../tutorials/build-your-first-plugin/index.md) template covers it (`react-quick-starter` if you want React specifically).
 
 Using a framework means adding build tooling on your machine. It compiles your framework code into plain JS/HTML/CSS before it loads into the plugin.
 

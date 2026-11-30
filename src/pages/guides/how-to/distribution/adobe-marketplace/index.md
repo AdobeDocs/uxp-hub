@@ -22,7 +22,7 @@ Publish a free or paid plugin for discovery and installation through Creative Cl
 
 ![Creative Cloud Desktop Plugins tab showing featured plugins and categories](img/marketplace.png)
 
-## What Marketplace provides
+## What the Marketplace Provides
 
 - Discovery by Adobe Creative Cloud users.
 - Review by the Extensibility Review team.

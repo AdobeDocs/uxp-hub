@@ -13,7 +13,7 @@ contributors:
   - https://github.com/karan0207
 ---
 
-# Distribute in an enterprise
+# Enterprise Distribution
 
 Enterprise and Team administrators can deploy UXP plugins through [Adobe Admin Console](https://adminconsole.adobe.com/), managed `.ccx` packages, or the [Unified Plugin Installer Agent (UPIA)](https://helpx.adobe.com/creative-cloud/apps/integration-with-other-apps/manage-plugins/install-plugins-using-upia-tool.html).
 
