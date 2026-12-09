@@ -1,9 +1,9 @@
 ---
-title: Transition APIs
-description: "What is documented about Connected Enterprise identity APIs for UXP and CEP, what is not yet confirmed, and how to plan a safe migration."
+title: User ID Migration
+description: "Associate previous Adobe User IDs with a user's current User ID after Connected Enterprise profile consolidation."
 keywords:
   - Connected Enterprise
-  - Transition API
+  - User ID migration
   - userInfo.identity
   - legacyIds
   - UXP
@@ -12,46 +12,74 @@ contributors:
   - https://github.com/karan0207
 ---
 
-# Transition APIs
+# User ID Migration
 
-Transition APIs are intended to help a desktop plugin recognize an enterprise user after their profiles have been consolidated. Before implementing one, check that its contract and availability are documented for the specific host application your plugin supports.
+After Connected Enterprise consolidates a user's profiles, the user gets a new Adobe User ID. Use `identity()` to get that new User ID together with the user's previous User IDs, so you can find data you stored under a previous User ID and associate it with the current one.
 
-## What is documented today
+## UXP
 
-The [UXP 9.5 changelog](../../uxp-api/changelog.md#uxp-v950) announces `userInfo.identity()`. It says the method exposes a hashed current `userId` and `legacyIds` and mentions `userinfochanged` notifications. It also says **legacy ID availability depends on host integration**.
+UXP v9.5 adds `identity()` and the `userinfochanged` event to the `userInfo` module. `userId()` is deprecated.
 
-The linked [UXP userInfo reference](../../uxp-api/reference-js/modules/uxp/user-information/user-info.md) currently documents `userId()` but does not yet describe the new method's signature, return behavior, permissions, or event subscription. The [host-version table](../../uxp-api/versions.md#applications-integrated-with-uxp) does not yet list a host with UXP 9.5. **An entry in the UXP changelog alone does not establish that the API is usable in your installed host.**
+<InlineAlert variant="info" slots="text" />
 
-For CEP / ExtendScript, Adobe's [Connected Enterprise announcement](https://blog.developer.adobe.com/en/publish/2026/09/introducing-connected-enterprise-helping-enterprise-users-access-adobe-products-and-services-more-seamlessly) says a corresponding desktop API is planned. That announcement is not an API reference or a release notice.
+These APIs are not yet documented in the UXP API reference. This page describes them until that reference is published.
 
-<InlineAlert variant="warning" slots="heading, text" />
+Availability depends on the host application's UXP version and its identity integration. Confirm support in each host your plugin targets. To check which UXP version a host application includes, run the application and open it under **Connected Apps** in the [UXP Developer Tool (UDT)](../../guides/how-to/udt-deep-dive/index.md).
 
-#### Check your host before adopting a new API
+Migrate to `identity()` before your users are consolidated, so your plugin can match their records when the change happens.
 
-Do not copy Express add-on `identity()` code into a UXP or CEP plugin, or assume `identity()` is present in every host. Confirm the desktop API reference, required permissions, and your host's minimum supported version first. Do not remove an existing `userId()` integration based on Express's deprecation schedule; that schedule applies to the Express add-on SDK.
+### How to migrate
 
-## How to plan the migration
+Read the user's identity in your plugin:
 
-Once your host's transition API is documented and available:
+```js
+const { userId, legacyIds } = require("uxp").userInfo.identity();
 
-1. Read the current user ID and any previous IDs the documented API provides. Treat the current ID as the active lookup key, without assuming previous IDs will always be returned.
-2. Look for an existing account or license under the current ID, then under verified previous IDs if the first lookup fails.
-3. Before linking a match, confirm it belongs to the authenticated customer and organization. Do not automatically combine two records with conflicting owners, purchases, or entitlements.
-4. Associate the historical record with the current ID without destroying the earlier mapping. Make repeated lookups and migration attempts safe to retry.
-5. If your plugin caches an ID, account for identity changes during a session using the behavior specified in your platform's API reference. Until then, provide a support path for customers whose license or data is not recognized.
+// userId is always the canonical user ID. Use it as your key going forward.
 
-### Example: an existing license
+// legacyIds contains any previously-known IDs that have been consolidated into this identity.
+// If your storage has a record filed under one of these IDs, it belongs to the same user.
+```
 
-An enterprise customer has a license under a previous profile ID. After consolidation, your plugin receives a different current ID and a lookup under that ID finds no license. If the supported desktop API returns the previous ID, verify the customer's purchase and organization, then associate the current ID with that **existing license**. Keep the historical record so retries and support investigations remain possible. If two previous IDs point to conflicting purchases or owners, ask for a human review rather than merging them automatically.
+Then, on your service:
 
-The same principle applies to account linking and analytics: preserve the historical association while you establish the current one. See [User ID Changes](../user-id-changes/index.md) for the audit to complete now, and [Marketplace and Licensing](../marketplace-and-licensing/index.md) for licensing considerations.
+1. Look up the user by `userId`. If you find a record, no migration is needed.
+2. If not, look up each ID in `legacyIds`. A record filed under one of these IDs belongs to the same user, so associate it with `userId`.
 
-## Platform-specific next steps
+Previous User IDs are hashed the same way as User IDs from `userId()`, so you can match them directly against IDs you already stored.
 
-| Platform | What to check before implementation |
+Make the migration safe to repeat.
+
+### When previous User IDs are not available
+
+An empty `legacyIds` means previous User IDs are unknown, not that the user has none. It can be empty when:
+
+- The user's profiles have not been consolidated.
+- The account has no previous profiles.
+- The host has not supplied previous User IDs, for example when the user is offline and the host has no stored copy.
+
+Read `identity()` again, or listen for `userinfochanged`, so the migration can complete once the host supplies previous User IDs.
+
+### Older host applications
+
+Consolidation applies to a user across all their Adobe applications, regardless of host version. In host versions without `identity()`, `userId()` returns the new User ID and there is no API to retrieve previous User IDs. Previous User IDs are available only after the customer updates to a host version that supports `identity()`.
+
+### API details
+
+| API | Description |
 | --- | --- |
-| UXP | The [userInfo reference](../../uxp-api/reference-js/modules/uxp/user-information/user-info.md) for the finalized `identity()` contract, and the [host-version table](../../uxp-api/versions.md#applications-integrated-with-uxp) for the app version you support. |
-| CEP / ExtendScript | Your host's published identity API reference and version requirements when Adobe releases the desktop transition API. Do not assume it returns the same ID values or uses the same syntax as UXP. |
-| Adobe Express add-ons | Use the separate [Express Identify Users guide](https://developer.adobe.com/express/add-ons/docs/guides/learn/how-to/user-info); its SDK and deprecation schedule do not govern desktop plugins. |
+| `identity()` | Returns an object with `userId` (`string`), the current User ID, and `legacyIds` (`string[]`), the previous User IDs consolidated into it. |
+| `userinfochanged` | Event dispatched on `userInfo` when the signed-in identity changes, including when previous User IDs become available. The event has `userId` and `legacyIds` properties with the same meaning as in `identity()`. It is not dispatched when the identity is unchanged. |
+| `userId()` | Deprecated. Still returns the current User ID, and logs a deprecation warning on every call. No removal date has been announced. |
 
-This page deliberately avoids executable desktop samples until the UXP and CEP API references specify their final contracts and host availability. The migration sequence above is planning guidance, not a substitute for those platform-specific instructions.
+Listen for changes with `userInfo.addEventListener("userinfochanged", handler)` or by assigning `userInfo.onuserinfochanged`. Reads from `identity()` and `userId()` always reflect the current signed-in user.
+
+Once populated, `legacyIds` stays the same until the user's profiles are consolidated again. A later consolidation signs the user out and replaces both values.
+
+## CEP / ExtendScript
+
+CEP extensions that read the user GUID through ExtendScript are affected separately from UXP. After consolidation, `app.userGUID` in InDesign, Illustrator, and Premiere Pro, and `app.ccUserGuid` in After Effects, return the new GUID. A GUID you stored before consolidation no longer matches. See [User ID Changes](../user-id-changes/index.md#user-id-apis) for the full list of applications.
+
+There is currently no ExtendScript API that returns previous GUIDs. If a host application adds one, it ships with the host application, not with a new CEP version.
+
+ExtendScript returns unhashed GUIDs, so do not compare them directly with hashed UXP User IDs.

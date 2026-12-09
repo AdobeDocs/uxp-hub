@@ -1,6 +1,6 @@
 ---
 title: Recommended Actions
-description: "A practical checklist for desktop plugin developers preparing identity-dependent features and customer support for Connected Enterprise."
+description: "Steps for desktop plugin developers to prepare for Connected Enterprise and support enterprise customers during the rollout."
 keywords:
   - Connected Enterprise
   - Checklist
@@ -13,48 +13,41 @@ contributors:
 
 # Recommended Actions
 
-You do not need to rewrite every desktop plugin for Connected Enterprise. Start by finding out whether your plugin identifies enterprise users or publishes through an enterprise organization.
+Most plugins need little or no change. If your plugin serves enterprise customers, take the following steps.
 
 ## Developer checklist
 
-1. **Find your identity dependencies.** Search your UXP or CEP plugin and its server for every use of an Adobe user ID. Identify the API that produced each stored value. See [User ID Changes](../user-id-changes/index.md).
-2. **Assess the impact.** List the licenses, entitlements, analytics, subscriptions, payments, account links, and customer data that depend on those IDs. If your plugin never uses an Adobe user ID, it may not need an identity migration.
-3. **Prepare a continuity path.** Preserve historical records and plan to associate them with a verified current ID. Have a support process for a customer whose license or data is not recognized. Do not equate IDs from different SDKs or merge unrelated accounts.
-4. **Verify desktop API availability.** Read the [Transition APIs](../transition-apis/index.md) guidance and confirm the API contract and host version before implementing or promising migration code.
-5. **Test and release.** When the API is supported in the host versions you target, test unchanged and consolidated enterprise profiles, missing historical IDs, conflicting matches, and repeated migration attempts. Publish a plugin update only after it preserves access in those cases.
-6. **Prepare your team.** Brief support on the rollout, update your enterprise-customer instructions, and monitor identity-dependent failures and Marketplace metrics without treating every change as lost adoption.
+1. **Review User ID usage.** Check whether your plugin or its service uses Adobe User ID APIs, and which features depend on them, such as licensing, entitlements, analytics, payment tracking, and account linking. See [User ID Changes](../user-id-changes/index.md).
+2. **Migrate to `identity()` before your users are consolidated.** Consolidation can happen for any enterprise user at any time during the rollout. Follow [User ID Migration](../transition-apis/index.md), including what to do when previous User IDs are not available.
+3. **Remove remaining `userId()` calls.** `userId()` logs a deprecation warning on every call, so check the console while testing your plugin.
+4. **Publish an updated version** of your plugin once support is implemented.
+5. **Prepare your support team** for requests from enterprise customers, including customers who use older host versions.
 
-## Triage a customer report
+## Help affected customers
 
-Only some users in participating enterprise organizations are affected, and they may transition at different times. Ask what changed for the customer before attributing every plugin problem to Connected Enterprise.
-
-| Customer report | What to check and do next |
+| Customer report | Recommended response |
 | --- | --- |
-| A plugin feature stops working | Check whether it reads an Adobe user ID and whether the customer is in the phased enterprise rollout. Use [User ID Changes](../user-id-changes/index.md) to investigate and support the customer. |
-| An existing paid license or subscription is not recognized | Check whether it is stored under a previous ID and verify the purchase through your normal support process. Ask the customer **not to buy again**. |
-| A plugin previously installed through Creative Cloud desktop no longer appears installed | Check whether the plugin still runs or only its Marketplace installation state changed. See [Creative Cloud plugin installation help](https://helpx.adobe.com/creative-cloud/apps/integration-with-other-apps/manage-plugins/install-plugins-extensions-using-creative-cloud-desktop-app.html) for installation steps and [Connected Enterprise help](https://helpx.adobe.com/business/enterprise/global-admin-console/get-started/connected-enterprise.html) for the account transition. Escalate unresolved paid-entitlement issues rather than asking the customer to purchase again. |
-| A developer cannot find a project, Publisher Profile, or listing | Check the selected organization and permissions. See [Developer Experience](../developer-experience/index.md). |
+| A plugin does not work as expected | Ask the customer to reinstall the plugin. If the issue continues, check whether the affected feature depends on a User ID. |
+| A plugin no longer appears as installed in Creative Cloud Desktop | Ask the customer to reinstall or reacquire the plugin from the Marketplace, or to update to Creative Cloud Desktop 6.11 when it is available. |
+| An existing license or saved data is not recognized | Verify the purchase through your support process and associate it with the customer's current User ID. Ask the customer **not to purchase again**. If the customer uses a host version without `identity()`, ask them to update the host application. |
+| A developer cannot find a project, Publisher Profile, or listing | Check the selected organization. See [Developer Experience](../developer-experience/index.md). |
 
-Do not promise that updating Creative Cloud desktop to a specific version resolves a missing-plugin report unless that version is confirmed as the remedy for this issue.
+For the enterprise user and administrator experience, see [Connected Enterprise help](https://helpx.adobe.com/business/enterprise/global-admin-console/get-started/connected-enterprise.html).
 
 ## Common questions
 
-#### Does every enterprise user's ID change?
+#### Whose User ID changes?
 
-No. The rollout is gradual and affects users whose profiles are consolidated in participating enterprise organizations. Personal-account users are generally not expected to be affected.
+Only enterprise users whose profiles are consolidated. The rollout is gradual, and personal account users are not expected to be affected.
 
-#### Are organizations or Publisher Profiles merged?
+#### What happens to organizations and Publisher Profiles?
 
-No. Organizations, their permissions, and their Publisher Profiles remain separate. Verify the selected organization when publishing or managing a listing.
+They remain separate. Check the selected organization when publishing or managing a listing.
 
-#### Can I determine whether a user has migrated by looking at their ID?
+#### Does userId() still work?
 
-No. An unchanged ID or an empty list of previous IDs does not establish a user's consolidation status. The rollout and availability of historical IDs vary; use only the behavior documented for your host's [transition API](../transition-apis/index.md).
+Yes. `userId()` is deprecated and logs a warning, but it continues to return the current User ID. No removal date has been announced.
 
-#### Does the Adobe Express `userId()` deprecation apply to desktop plugins?
+#### Do CEP extensions need a new CEP version?
 
-No. That deprecation belongs to the Express add-on SDK. UXP and CEP / ExtendScript have separate APIs and release requirements.
-
-#### Does this affect Adobe Express add-ons?
-
-Yes. The [Express Identify Users guide](https://developer.adobe.com/express/add-ons/docs/guides/learn/how-to/user-info) explains the Express SDK and its migration separately from these desktop-plugin guides.
+No. If a host application adds an ExtendScript API that returns previous GUIDs, it ships with the host application.

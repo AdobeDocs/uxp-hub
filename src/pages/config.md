@@ -386,7 +386,7 @@
         - [UXP in Photoshop vs Other Host Applications](migration-center/cross-host-differences/index.md)
     - [Connected Enterprise](connected-enterprise/index.md)
         - [User ID Changes](connected-enterprise/user-id-changes/index.md)
-        - [Transition APIs](connected-enterprise/transition-apis/index.md)
+        - [User ID Migration](connected-enterprise/transition-apis/index.md)
         - [Developer Experience](connected-enterprise/developer-experience/index.md)
         - [Marketplace and Licensing](connected-enterprise/marketplace-and-licensing/index.md)
         - [Recommended Actions](connected-enterprise/recommended-actions/index.md)
