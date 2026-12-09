@@ -1,25 +1,67 @@
 {
-  "total": 379,
+  "total": 385,
   "offset": 0,
-  "limit": 379,
+  "limit": 385,
   "data": [
     {
       "page": "/",
       "avatars": [
-        "https://avatars.githubusercontent.com/u/31863114?v=4",
         "https://avatars.githubusercontent.com/u/123291197?v=4",
+        "https://avatars.githubusercontent.com/u/31863114?v=4",
         "https://avatars.githubusercontent.com/u/14320591?v=4"
       ],
-      "lastUpdated": "11/18/2026"
+      "lastUpdated": "11/30/2026"
     },
     {
       "page": "/config",
       "avatars": [
-        "https://avatars.githubusercontent.com/u/31863114?v=4",
         "https://avatars.githubusercontent.com/u/123291197?v=4",
+        "https://avatars.githubusercontent.com/u/31863114?v=4",
         "https://avatars.githubusercontent.com/u/14320591?v=4"
       ],
-      "lastUpdated": "10/30/2026"
+      "lastUpdated": "12/9/2026"
+    },
+    {
+      "page": "/connected-enterprise/",
+      "avatars": [
+        "https://avatars.githubusercontent.com/u/123291197?v=4"
+      ],
+      "lastUpdated": "12/9/2026"
+    },
+    {
+      "page": "/connected-enterprise/developer-experience/",
+      "avatars": [
+        "https://avatars.githubusercontent.com/u/123291197?v=4"
+      ],
+      "lastUpdated": "12/9/2026"
+    },
+    {
+      "page": "/connected-enterprise/marketplace-and-licensing/",
+      "avatars": [
+        "https://avatars.githubusercontent.com/u/123291197?v=4"
+      ],
+      "lastUpdated": "12/9/2026"
+    },
+    {
+      "page": "/connected-enterprise/recommended-actions/",
+      "avatars": [
+        "https://avatars.githubusercontent.com/u/123291197?v=4"
+      ],
+      "lastUpdated": "12/9/2026"
+    },
+    {
+      "page": "/connected-enterprise/transition-apis/",
+      "avatars": [
+        "https://avatars.githubusercontent.com/u/123291197?v=4"
+      ],
+      "lastUpdated": "12/9/2026"
+    },
+    {
+      "page": "/connected-enterprise/user-id-changes/",
+      "avatars": [
+        "https://avatars.githubusercontent.com/u/123291197?v=4"
+      ],
+      "lastUpdated": "12/9/2026"
     },
     {
       "page": "/faq/",
@@ -32,11 +74,11 @@
     {
       "page": "/guides/",
       "avatars": [
-        "https://avatars.githubusercontent.com/u/31863114?v=4",
         "https://avatars.githubusercontent.com/u/123291197?v=4",
+        "https://avatars.githubusercontent.com/u/31863114?v=4",
         "https://avatars.githubusercontent.com/u/14320591?v=4"
       ],
-      "lastUpdated": "10/28/2026"
+      "lastUpdated": "12/9/2026"
     },
     {
       "page": "/guides/explanation/",
@@ -57,7 +99,7 @@
       "avatars": [
         "https://avatars.githubusercontent.com/u/123291197?v=4"
       ],
-      "lastUpdated": "8/31/2026"
+      "lastUpdated": "11/30/2026"
     },
     {
       "page": "/guides/explanation/concepts/panels-and-commands/",
@@ -95,14 +137,14 @@
       "avatars": [
         "https://avatars.githubusercontent.com/u/123291197?v=4"
       ],
-      "lastUpdated": "8/31/2026"
+      "lastUpdated": "11/30/2026"
     },
     {
       "page": "/guides/how-to/",
       "avatars": [
         "https://avatars.githubusercontent.com/u/123291197?v=4"
       ],
-      "lastUpdated": "8/31/2026"
+      "lastUpdated": "12/9/2026"
     },
     {
       "page": "/guides/how-to/add-commands/",
@@ -158,63 +200,63 @@
       "avatars": [
         "https://avatars.githubusercontent.com/u/123291197?v=4"
       ],
-      "lastUpdated": "8/31/2026"
+      "lastUpdated": "12/9/2026"
     },
     {
       "page": "/guides/how-to/distribution/enterprise-distribution/",
       "avatars": [
         "https://avatars.githubusercontent.com/u/123291197?v=4"
       ],
-      "lastUpdated": "8/31/2026"
+      "lastUpdated": "11/30/2026"
     },
     {
       "page": "/guides/how-to/distribution/independent-distribution/",
       "avatars": [
         "https://avatars.githubusercontent.com/u/123291197?v=4"
       ],
-      "lastUpdated": "8/31/2026"
+      "lastUpdated": "12/9/2026"
     },
     {
       "page": "/guides/how-to/distribution/install/",
       "avatars": [
         "https://avatars.githubusercontent.com/u/123291197?v=4"
       ],
-      "lastUpdated": "8/31/2026"
+      "lastUpdated": "12/9/2026"
     },
     {
       "page": "/guides/how-to/distribution/listing/",
       "avatars": [
         "https://avatars.githubusercontent.com/u/123291197?v=4"
       ],
-      "lastUpdated": "8/31/2026"
+      "lastUpdated": "12/9/2026"
     },
     {
       "page": "/guides/how-to/distribution/outside-marketplace/",
       "avatars": [
         "https://avatars.githubusercontent.com/u/123291197?v=4"
       ],
-      "lastUpdated": "8/31/2026"
+      "lastUpdated": "12/9/2026"
     },
     {
       "page": "/guides/how-to/distribution/overview/",
       "avatars": [
         "https://avatars.githubusercontent.com/u/123291197?v=4"
       ],
-      "lastUpdated": "8/31/2026"
+      "lastUpdated": "12/9/2026"
     },
     {
       "page": "/guides/how-to/distribution/package/",
       "avatars": [
         "https://avatars.githubusercontent.com/u/123291197?v=4"
       ],
-      "lastUpdated": "8/31/2026"
+      "lastUpdated": "12/9/2026"
     },
     {
       "page": "/guides/how-to/distribution/review-guidelines/",
       "avatars": [
         "https://avatars.githubusercontent.com/u/123291197?v=4"
       ],
-      "lastUpdated": "8/31/2026"
+      "lastUpdated": "12/9/2026"
     },
     {
       "page": "/guides/how-to/eslint/",
@@ -243,7 +285,7 @@
       "avatars": [
         "https://avatars.githubusercontent.com/u/123291197?v=4"
       ],
-      "lastUpdated": "8/31/2026"
+      "lastUpdated": "12/9/2026"
     },
     {
       "page": "/guides/how-to/inter-plugin-comm/",
@@ -378,7 +420,7 @@
         "https://avatars.githubusercontent.com/u/123291197?v=4",
         "https://avatars.githubusercontent.com/u/31863114?v=4"
       ],
-      "lastUpdated": "11/16/2026"
+      "lastUpdated": "11/30/2026"
     },
     {
       "page": "/migration-center/",
@@ -423,7 +465,7 @@
         "https://avatars.githubusercontent.com/u/31863114?v=4",
         "https://avatars.githubusercontent.com/u/113968869?v=4"
       ],
-      "lastUpdated": "11/17/2026"
+      "lastUpdated": "11/18/2026"
     },
     {
       "page": "/uxp-api/known-issues",
@@ -2360,16 +2402,18 @@
     {
       "page": "/uxp-api/reference-js/modules/uxp/user-information/",
       "avatars": [
+        "https://avatars.githubusercontent.com/u/123291197?v=4",
         "https://avatars.githubusercontent.com/u/31863114?v=4"
       ],
-      "lastUpdated": "8/27/2026"
+      "lastUpdated": "11/30/2026"
     },
     {
       "page": "/uxp-api/reference-js/modules/uxp/user-information/user-info",
       "avatars": [
+        "https://avatars.githubusercontent.com/u/123291197?v=4",
         "https://avatars.githubusercontent.com/u/31863114?v=4"
       ],
-      "lastUpdated": "8/27/2026"
+      "lastUpdated": "11/30/2026"
     },
     {
       "page": "/uxp-api/reference-js/modules/uxp/versions/",
@@ -2668,9 +2712,10 @@
     {
       "page": "/uxp-api/versions",
       "avatars": [
+        "https://avatars.githubusercontent.com/u/123291197?v=4",
         "https://avatars.githubusercontent.com/u/31863114?v=4"
       ],
-      "lastUpdated": "11/17/2026"
+      "lastUpdated": "11/23/2026"
     }
   ],
   ":type": "sheet"
