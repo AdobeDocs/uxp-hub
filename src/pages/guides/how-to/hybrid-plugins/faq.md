@@ -33,7 +33,6 @@ Yes. macOS requires a Developer ID-signed certificate for notarized executables.
 ### How do I prepare and test binaries for all architectures?
 
 Build and test binaries for macOS arm64, macOS x64, and Windows x64. See [Apple's universal binary guide](https://developer.apple.com/documentation/apple-silicon/building-a-universal-macos-binary) when combining macOS architectures.
-
 Use native hardware or a compatible virtual machine for platforms you do not have locally. A package with only some architectures can support controlled development or independent distribution, but it will not load where a matching binary is absent. The **Creative Cloud Marketplace requires all three architectures**.
 
 ### Are Hybrid plugins forward-compatible?
