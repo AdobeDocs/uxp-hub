@@ -56,7 +56,7 @@ Open another installed plugin's panel or invoke one of its commands.
 
 Other how-to sections, each in the sidebar:
 
-- **[Package & Distribute](distribution/overview/index.md):** package a `.ccx` and publish through Adobe Marketplace, independently, or within an enterprise.
+- **[Package & Distribute](distribution/overview/index.md):** package a `.ccx` and publish through the Adobe Marketplace, independently, or within an enterprise.
 - **Recipes:** copy-paste-ready snippets for filesystem access, networking, clipboard, CSS, debugging, and more.
 - **[Hybrid Plugins](hybrid-plugins/index.md):** extend a plugin with high-performance native C++ libraries. **Premiere and Photoshop only.**
 - **Migrate to UXP:** move an existing CEP or ExtendScript extension to a UXP plugin.

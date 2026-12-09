@@ -28,7 +28,7 @@ Once your plugin works, package it as a CCX file, test the installer, and choose
 
 For public discovery and free or paid plugins. Adobe review is required; users install through Creative Cloud Desktop.
 
-[Publish to Marketplace](../adobe-marketplace/index.md)
+[Publish to the Marketplace](../adobe-marketplace/index.md)
 
 ### Independent Distribution
 

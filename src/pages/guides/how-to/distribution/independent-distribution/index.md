@@ -20,7 +20,7 @@ Independent distribution lets you provide a `.ccx` installer directly to users w
 
 After [packaging the plugin](../package/index.md), host the `.ccx` file on a website, GitHub release, third-party store, or another trusted delivery channel.
 
-Users follow the standard [`.ccx` installation flow](../install/index.md#use-a-ccx-installer-file). Creative Cloud Desktop warns that packages outside Marketplace should come from a trusted source.
+Users follow the standard [`.ccx` installation flow](../install/index.md#use-a-ccx-installer-file). Creative Cloud Desktop warns that packages outside the Marketplace should come from a trusted source.
 
 <InlineAlert variant="info" slots="text"/>
 
@@ -28,4 +28,4 @@ Use a separate plugin ID only when the same plugin is also published through Cre
 
 ## Choose another channel
 
-For managed internal deployment, use [Enterprise Distribution](../enterprise-distribution/index.md). For public discovery through Adobe, [publish to Marketplace](../adobe-marketplace/index.md).
+For managed internal deployment, use [Enterprise Distribution](../enterprise-distribution/index.md). For public discovery through Adobe, [publish to the Marketplace](../adobe-marketplace/index.md).

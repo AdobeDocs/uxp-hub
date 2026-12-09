@@ -55,10 +55,10 @@ In Creative Cloud Desktop, open **Stock & Marketplace**, then select the **Plugi
 
 ## Use a `.ccx` installer file
 
-To install a package obtained outside Marketplace:
+To install a package obtained outside the Marketplace:
 
 1. Double-click the `.ccx` file to open Creative Cloud Desktop.
-2. Review the warning for packages from outside Marketplace, then select **Install**.
+2. Review the warning for packages from outside the Marketplace, then select **Install**.
 
 ![Installation dialog](img/install-ccx-installation-dialog.png)
 

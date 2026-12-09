@@ -1,5 +1,5 @@
 ---
-title: Outside Marketplace
+title: Outside the Marketplace
 description: Deliver a UXP plugin directly to users or deploy it across an organization without a Marketplace listing.
 keywords:
   - UXP Plugins
@@ -13,7 +13,7 @@ contributors:
 
 <Superhero slots="heading, text" variant="centered" textColor="white" background="linear-gradient(135deg, #30186E 0%, #6432C8 100%)"/>
 
-# Outside Marketplace
+# Outside the Marketplace
 
 Deliver a CCX installer through your own channel or deploy it across an organization. Neither path requires a Creative Cloud Marketplace listing or Adobe review.
 

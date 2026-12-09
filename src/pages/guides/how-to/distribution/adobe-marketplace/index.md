@@ -32,9 +32,9 @@ Publish a free or paid plugin for discovery and installation through Creative Cl
   - Supports free or paid **perpetual products and subscriptions**.
   - **10% flat fee** on all transactions.
   - Sales are paid out as **Royalties** on software purchases.
-- Non-exclusive distribution, provided Marketplace and external packages use the appropriate [plugin IDs](../package/index.md#multi-channel-distribution).
+- Non-exclusive distribution, provided the Marketplace and external packages use the appropriate [plugin IDs](../package/index.md#multi-channel-distribution).
 
-## Publish to Marketplace
+## Publish to the Marketplace
 
 1. [Package the plugin](../package/index.md) with the Marketplace plugin ID.
 2. [Create a listing](../listing/index.md) with its metadata, assets, and `.ccx` package.

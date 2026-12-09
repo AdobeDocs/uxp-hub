@@ -65,7 +65,7 @@
     - [Adobe Marketplace](guides/how-to/distribution/adobe-marketplace/index.md)
         - [Create a Listing](guides/how-to/distribution/listing/index.md)
         - [Review Guidelines](guides/how-to/distribution/review-guidelines/index.md)
-    - [Outside Marketplace](guides/how-to/distribution/outside-marketplace/index.md)
+    - [Outside the Marketplace](guides/how-to/distribution/outside-marketplace/index.md)
         - [Independent](guides/how-to/distribution/independent-distribution/index.md)
         - [Enterprise](guides/how-to/distribution/enterprise-distribution/index.md)
     - [API Reference](uxp-api/index.md)

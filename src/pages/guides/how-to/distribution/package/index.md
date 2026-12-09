@@ -44,7 +44,7 @@ See [Create a Listing](../listing/index.md#2-create-a-new-listing) for the porta
 
 ### Multi-channel distribution
 
-If one plugin is available through Marketplace and another channel, package it with two IDs:
+If one plugin is available through the Marketplace and another channel, package it with two IDs:
 
 - Use the Developer Distribution portal ID for the Marketplace package.
 - Use a separate stable ID for independent or enterprise packages.

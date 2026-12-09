@@ -5,7 +5,7 @@ keywords:
   - UXP Plugins
   - Distribution
   - Review process
-  - Branding Guidelines
+  - Adobe Brand Guidelines
   - Submission Checklist
 contributors:
   - https://github.com/karan0207
@@ -85,9 +85,9 @@ Ensure that all legal and licensing requirements are met, including:
 - Copyright
 - Intellectual property rights
 
-### 4. Branding Guidelines
+### 4. Adobe Brand Guidelines
 
-Review the [Adobe Branding Guidelines](https://developer.adobe.com/developer-distribution/creative-cloud/docs/guides/branding-guidelines) thoroughly to ensure your plugin and all related materials, including advertising, websites, and other media, comply with Adobe's branding standards.
+Review the [Adobe Brand Guidelines](https://developer.adobe.com/developer-distribution/creative-cloud/docs/guides/branding-guidelines) thoroughly to ensure your plugin and all related materials, including advertising, websites, and other media, comply with Adobe's branding standards.
 
 These guidelines regulate, among other things, the correct usage of:
 
@@ -167,7 +167,7 @@ The following table lists frequent reasons for plugin submission rejections, alo
 
 | Cause                                                                                                                                                                                             | Resolution                                                                                                                                                        |
 | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| **Violation of Adobe Branding Guidelines**: your plugin, documentation, or marketing materials use Adobe trademarks or design elements in a way that conflicts with the official branding policy. | Review and align all assets with the Adobe Branding Guidelines. Remove or adjust any unapproved logos, icons, or references before resubmission.                  |
+| **Violation of Adobe Brand Guidelines**: your plugin, documentation, or marketing materials use Adobe trademarks or design elements in a way that conflicts with the official branding policy. | Review and align all assets with the Adobe Brand Guidelines. Remove or adjust any unapproved logos, icons, or references before resubmission.                  |
 | **Blank User Interface on Launch**: the plugin opens with no visible or interactive elements due to initialization errors or missing assets.                                                      | Verify that all UI components, scripts, and dependencies load correctly. Test the plugin in a clean installation of the host application.                         |
 | **Use of default/placeholder Icons**: the plugin includes default icons or missing variants for supported themes and sizes.                                                                       | Provide custom-designed icons for all required themes, resolutions, and display scales.                                                                           |
 | **Non-functional buttons or silent failures**: interactive elements such as buttons or menus do not trigger actions or feedback, resulting in unclear or broken user flows.                       | Ensure all interactive components trigger expected actions, provide user feedback and progress indicators. Implement proper error handling for failed operations. |

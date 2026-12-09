@@ -82,7 +82,7 @@ If the portal displays **Permission Required**, ask the Admin Console administra
 
 ![Developer Distribution - permission required](img/listing-dev-role.png)
 
-Add the **Public name**, **Marketing website**, **Description**, and **Publisher logo**. Check the [branding guidelines](../review-guidelines/index.md#4-branding-guidelines) before saving the profile.
+Add the **Public name**, **Marketing website**, **Description**, and **Publisher logo**. Check the [Adobe Brand Guidelines](../review-guidelines/index.md#4-adobe-brand-guidelines) before saving the profile.
 
 ![Developer Distribution - publisher profile](img/listing-publisher-profile.png)
 
